@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { CheckCircle2, AlertCircle, ArrowLeft } from 'lucide-react';
+import { CheckCircle2, AlertCircle, ArrowLeft, Mail } from 'lucide-react';
 import ReCAPTCHA from 'react-google-recaptcha';
+import AuthShell from '@/components/auth/AuthShell';
 
 export default function LupaKataSandiPage() {
   const [email, setEmail] = useState('');
@@ -86,142 +87,114 @@ export default function LupaKataSandiPage() {
   };
 
   return (
-    <div className="bg-white text-[#191c1d] min-h-screen flex flex-col justify-between selection:bg-[#007BFF] selection:text-white">
-      {/* Main Content Area */}
-      <main className="flex-1 flex items-center justify-center p-3 sm:p-5">
-        {/* Large Rounded Card Matching Wireframe */}
-        <div className="bg-white rounded-[24px] sm:rounded-[32px] border border-black/80 sm:border-black w-full max-w-[1200px] py-8 sm:py-12 md:py-14 px-4 sm:px-10 flex flex-col items-center justify-center relative shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-          
-          <div className="w-full max-w-[340px] sm:max-w-[350px] flex flex-col items-center text-center">
-            {/* Centered Perpusnas Star Logo */}
-              <img
-                src="/images/logo-perpusnas.png"
-                alt="Logo Perpustakaan Nasional RI"
-                className="h-14 sm:h-16 w-auto object-contain shrink-0 mb-3.5"
-              />
-
-            {/* Title & Subtitle as per Wireframe */}
-            <h1 className="text-2xl sm:text-[28px] font-bold text-black tracking-tight mb-1">
-              Lupa Kata Sandi
-            </h1>
-            <p className="text-sm sm:text-base text-[#222] font-normal mb-5 sm:mb-6">
-              Masukkan Email untuk menerima tautan
-            </p>
-
-            {/* Error Message */}
-            {errorMessage && (
-              <div className="w-full mb-4 flex items-start gap-2.5 p-3 rounded-lg bg-[#fff5f5] border border-[#ffc9c9] text-[#c92a2a] text-xs sm:text-[13px] text-left animate-in fade-in slide-in-from-top-2 duration-300 shadow-xs">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#e03131]" />
-                <div className="flex-1 font-medium leading-relaxed">
-                  <span>{errorMessage}</span>
-                </div>
-              </div>
-            )}
-
-            {/* Success State */}
-            {isSent ? (
-              <div className="w-full p-4 sm:p-5 rounded-lg bg-emerald-50/80 border border-emerald-200 text-emerald-900 text-center animate-fadeIn space-y-2.5">
-                <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-sm text-emerald-900">
-                    Tautan Pemulihan Terkirim!
-                  </h3>
-                  <p className="text-xs text-emerald-700 mt-1 leading-relaxed">
-                    Instruksi pemulihan kata sandi telah dikirimkan ke <strong>{email}</strong>.
-                  </p>
-                </div>
-                <div className="pt-2">
-                  <Link
-                    href="/login"
-                    className="inline-flex items-center justify-center gap-1.5 text-xs text-slate-600 hover:text-[#007BFF] font-medium transition-colors"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>Kembali ke Halaman Utama</span>
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              /* Forgot Password Form */
-              <form onSubmit={handleSubmit} className="w-full space-y-3.5 text-left">
-                {/* Email Field */}
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-xs sm:text-sm font-normal text-black mb-1"
-                  >
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    autoFocus
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      if (errorMessage) setErrorMessage('');
-                    }}
-                    placeholder="Masukkan Email Anda.."
-                    className="block w-full px-3 py-2 border border-neutral-400 rounded-[3px] sm:rounded-md text-sm text-black placeholder:text-neutral-500 bg-white focus:outline-none focus:ring-1 focus:ring-[#007BFF] focus:border-[#007BFF] transition-all"
-                  />
-                </div>
-
-                {/* reCAPTCHA Widget */}
-                <div className="flex justify-center items-center w-full py-1">
-                  <ReCAPTCHA
-                    sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ''}
-                    onChange={(token) => {
-                      setRecaptchaToken(token);
-                      if (token && errorMessage.includes('reCAPTCHA')) {
-                        setErrorMessage('');
-                      }
-                    }}
-                  />
-                </div>
-
-                {/* Kirim Button */}
-                <div>
-                  <button
-                    type="submit"
-                    disabled={isLoading}
-                    className="w-full flex items-center justify-center py-2.5 px-4 rounded-md font-semibold text-sm text-white bg-[#007BFF] hover:bg-[#0069d9] active:bg-[#005cbf] focus:outline-none focus:ring-2 focus:ring-[#007BFF] focus:ring-offset-1 transition-all shadow-xs disabled:opacity-60 disabled:cursor-not-allowed"
-                  >
-                    {isLoading ? (
-                      <div className="flex items-center gap-2">
-                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        <span>Mengirim...</span>
-                      </div>
-                    ) : (
-                      'Kirim'
-                    )}
-                  </button>
-                </div>
-
-                {/* Kembali ke Halaman Utama Link */}
-                <div className="pt-2 text-center flex justify-center">
-                  <Link
-                    href="/login"
-                    className="inline-flex items-center justify-center gap-1.5 text-xs text-slate-600 hover:text-[#007BFF] font-medium transition-colors"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>Kembali ke Halaman Utama</span>
-                  </Link>
-                </div>
-              </form>
-            )}
+    <AuthShell
+      title="Lupa Kata Sandi"
+      subtitle="Masukkan email dinas Anda untuk menerima tautan pemulihan kata sandi."
+    >
+      {/* Error Message */}
+      {errorMessage && (
+        <div
+          className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#fecaca] bg-[#fef2f2] px-3.5 py-3 text-[13px] font-medium leading-[1.45] text-[#b91c1c] animate-fadeIn"
+          role="alert"
+        >
+          <AlertCircle className="mt-px h-4 w-4 shrink-0" />
+          <div className="flex-1">
+            <span>{errorMessage}</span>
           </div>
         </div>
-      </main>
+      )}
 
-      {/* Footer Matching Wireframe */}
-      <footer className="w-full mt-auto bg-[#f4f5f7] border-t border-slate-200/80 py-3 sm:py-3.5 text-center text-xs text-slate-500 font-normal">
-        Hak Cipta Dilindungi © 2026. Perpustakaan Nasional Republik Indonesia.
-      </footer>
-    </div>
+      {isSent ? (
+        /* Success State */
+        <div className="space-y-2.5 rounded-xl border border-[#a7f3d0] bg-[#ecfdf5] p-4 text-center animate-fadeIn sm:p-5">
+          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+            <CheckCircle2 className="h-5 w-5" />
+          </div>
+          <div>
+            <h3 className="text-sm font-bold text-emerald-900">Tautan Pemulihan Terkirim!</h3>
+            <p className="mt-1 text-xs leading-relaxed text-emerald-700">
+              Instruksi pemulihan kata sandi telah dikirimkan ke <strong>{email}</strong>.
+            </p>
+          </div>
+          <div className="pt-2">
+            <Link
+              href="/login"
+              className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#008744] transition-colors hover:text-[#061c4e] hover:underline"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Kembali ke Halaman Login</span>
+            </Link>
+          </div>
+        </div>
+      ) : (
+        /* Forgot Password Form */
+        <form onSubmit={handleSubmit} noValidate>
+          {/* Email Field */}
+          <div className="mb-[18px]">
+            <label htmlFor="email" className="mb-2 block text-[13px] font-semibold text-[#1e293b]">
+              Email Dinas
+            </label>
+            <div className="relative flex items-center">
+              <Mail className="pointer-events-none absolute left-[15px] h-[17px] w-[17px] text-[#94a3b8]" />
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                autoFocus
+                autoComplete="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errorMessage) setErrorMessage('');
+                }}
+                placeholder="nama.pegawai@perpusnas.go.id"
+                className="h-12 w-full rounded-xl border-[1.5px] border-[#dce3ee] bg-[#fcfdff] pl-11 pr-4 text-sm text-[#0f172a] placeholder:text-[#94a3b8] transition hover:border-[#b8c5d9] focus:border-[#008744] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#008744]/[0.12]"
+              />
+            </div>
+          </div>
+
+          {/* reCAPTCHA */}
+          <div className="max-w-full overflow-hidden pt-0.5">
+            <ReCAPTCHA
+              sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ''}
+              onChange={(token) => {
+                setRecaptchaToken(token);
+                if (token && errorMessage.includes('reCAPTCHA')) {
+                  setErrorMessage('');
+                }
+              }}
+            />
+          </div>
+
+          {/* Kembali ke Halaman Login */}
+          <div className="mb-6 mt-[18px] flex items-center justify-end text-[13px]">
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#008744] transition-colors hover:text-[#061c4e] hover:underline"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Kembali ke Halaman Login</span>
+            </Link>
+          </div>
+
+          {/* Kirim Button */}
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl border-0 bg-[linear-gradient(135deg,#14964c_0%,#008744_100%)] font-headline text-[15px] font-bold tracking-[0.4px] text-white shadow-[0_8px_20px_rgba(0,135,68,0.26)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(0,135,68,0.34)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-80"
+          >
+            {isLoading ? (
+              <>
+                <div className="h-[17px] w-[17px] animate-spin rounded-full border-[2.5px] border-white/35 border-t-white" />
+                <span>Mengirim...</span>
+              </>
+            ) : (
+              <span>Kirim Tautan Pemulihan</span>
+            )}
+          </button>
+        </form>
+      )}
+    </AuthShell>
   );
 }
-
-

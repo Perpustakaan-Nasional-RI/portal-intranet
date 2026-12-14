@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk - CAKRAWALA | Portal Intranet Perpusnas RI</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --navy-deep: #04143a;
+      --navy-primary: #061c4e;
+      --navy-mid: #0a2565;
+      --emerald-primary: #008744;
+      --emerald-bright: #14964c;
+      --emerald-hover: #006f37;
+      --bg-right: #f4f7fb;
+      --white: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-soft: #dce3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-right);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animasi Masuk Halus */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatGlow {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translate(18px, -16px) scale(1.08);
+        opacity: 0.65;
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    /* Layout Split-Screen 2 Kolom */
+    .split-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* =========================================
+       PANEL KIRI: Visual, Branding & Ilustrasi
+       ========================================= */
+    .left-panel {
+      flex: 1.08;
+      background: linear-gradient(140deg, var(--navy-deep) 0%, var(--navy-primary) 38%, var(--navy-mid) 62%, #006d38 88%, var(--emerald-primary) 100%);
+      color: var(--white);
+      padding: 44px 56px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Floating Soft Glow Orbs */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 11s ease-in-out infinite;
+    }
+
+    .glow-orb-1 {
+      width: 340px;
+      height: 340px;
+      background: rgba(20, 150, 76, 0.35);
+      top: -80px;
+      right: -60px;
+    }
+
+    .glow-orb-2 {
+      width: 300px;
+      height: 300px;
+      background: rgba(18, 85, 161, 0.4);
+      bottom: 80px;
+      left: -90px;
+      animation-delay: -5s;
+    }
+
+    /* Watermark Arsitektur Gedung Layanan Perpusnas */
+    .bg-arch-watermark {
+      position: absolute;
+      top: 16px;
+      right: -12px;
+      width: 330px;
+      height: 440px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Motif Gelombang Organik Berlapis */
+    .left-waves {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 210px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .left-top,
+    .left-center,
+    .left-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header Logo & Lencana Glassmorphism */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      animation: fadeSlideUp 0.6s ease-out both;
+    }
+
+    .brand-logo-box {
+      width: 58px;
+      height: 58px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .brand-inst {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      line-height: 1.3;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .glass-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #86efac;
+      text-transform: uppercase;
+    }
+
+    .glass-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    /* Hero Text */
+    .hero-copy {
+      margin-top: 34px;
+      max-width: 500px;
+      animation: fadeSlideUp 0.7s ease-out 0.1s both;
+    }
+
+    .hero-copy h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(26px, 2.5vw, 35px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.4px;
+      margin-bottom: 14px;
+    }
+
+    .hero-copy p {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.84);
+      font-weight: 400;
+    }
+
+    /* Ilustrasi Gedung Layanan Perpusnas RI */
+    .illustration-container {
+      margin: 22px 0 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeSlideUp 0.8s ease-out 0.18s both;
+    }
+
+    .float-element {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .float-element-delay {
+      animation: floatSlow 6.5s ease-in-out 1.5s infinite;
+    }
+
+    /* 3 Chip Glassmorphism di Bagian Bawah */
+    .feature-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      animation: fadeSlideUp 0.85s ease-out 0.26s both;
+    }
+
+    .feature-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.94);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .feature-chip:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .feature-chip i {
+      color: #6ee7b7;
+      font-size: 14px;
+    }
+
+    /* =========================================
+       PANEL KANAN: Area Form Login
+       ========================================= */
+    .right-panel {
+      flex: 0.92;
+      background-color: var(--bg-right);
+      background-image: radial-gradient(rgba(6, 28, 78, 0.085) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 28px;
+      position: relative;
+    }
+
+    .login-wrapper {
+      width: 100%;
+      max-width: 438px;
+      animation: fadeSlideUp 0.7s ease-out 0.12s both;
+    }
+
+    .login-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow:
+        0 4px 12px rgba(6, 28, 78, 0.04),
+        0 20px 50px rgba(6, 28, 78, 0.09);
+      border: 1px solid rgba(6, 28, 78, 0.06);
+      position: relative;
+    }
+
+    /* Garis Aksen Gradasi Navy - Hijau di Sisi Atas Kartu */
+    .card-top-accent {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--navy-primary) 0%, #1255a1 45%, var(--emerald-primary) 100%);
+    }
+
+    .card-body {
+      padding: 38px 36px 34px;
+    }
+
+    /* Header Form Login */
+    .login-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .login-logo-center {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .login-portal-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .login-header h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy-primary);
+      letter-spacing: -0.4px;
+    }
+
+    /* Alert Notifikasi */
+    .alert {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 20px;
+      font-weight: 500;
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+
+    .alert-error {
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .alert-success {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .alert i {
+      font-size: 16px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      color: #94a3b8;
+      font-size: 17px;
+      pointer-events: none;
+      transition: color 0.2s ease;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 48px;
+      padding: 0 44px 0 44px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      background-color: #fcfdff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-control::placeholder {
+      color: #94a3b8;
+    }
+
+    .form-control:hover {
+      border-color: #b8c5d9;
+    }
+
+    .form-control:focus {
+      outline: none;
+      background-color: var(--white);
+      border-color: var(--emerald-primary);
+      box-shadow: 0 0 0 4px rgba(0, 135, 68, 0.12);
+    }
+
+    .input-group:focus-within .input-icon {
+      color: var(--navy-primary);
+    }
+
+    .btn-toggle-pw {
+      position: absolute;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      color: #64748b;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    .btn-toggle-pw:hover {
+      color: var(--navy-primary);
+      background-color: #eef2f7;
+    }
+
+    /* CAPTCHA Checkbox Widget */
+    .captcha-box {
+      width: 100%;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 15px;
+      background-color: #f8fafd;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      user-select: none;
+      transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+    }
+
+    .captcha-box:hover {
+      border-color: #b8c5d9;
+    }
+
+    .captcha-box:focus-visible {
+      outline: none;
+      border-color: var(--navy-primary);
+      box-shadow: 0 0 0 4px rgba(6, 28, 78, 0.1);
+    }
+
+    .captcha-box.verified {
+      border-color: var(--emerald-primary);
+      background-color: #f0fdf4;
+    }
+
+    .captcha-trigger {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      flex: 1;
+      padding: 4px 0;
+    }
+
+    .captcha-check-square {
+      width: 26px;
+      height: 26px;
+      border: 2px solid #94a3b8;
+      border-radius: 7px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .captcha-trigger:hover .captcha-check-square {
+      border-color: var(--navy-primary);
+    }
+
+    .captcha-check-square.loading,
+    .captcha-check-square.checked {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .captcha-spinner {
+      width: 22px;
+      height: 22px;
+      border: 3px solid rgba(0, 135, 68, 0.2);
+      border-top-color: var(--emerald-primary);
+      border-radius: 50%;
+      display: none;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .captcha-check-square.loading .captcha-spinner {
+      display: block;
+    }
+
+    .captcha-checkmark {
+      display: none;
+      color: var(--emerald-primary);
+      font-size: 24px;
+      line-height: 1;
+      animation: popCheck 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .captcha-check-square.checked .captcha-checkmark {
+      display: block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes popCheck {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .captcha-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .captcha-shield {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--navy-primary);
+      padding-left: 10px;
+      border-left: 1px solid rgba(6, 28, 78, 0.08);
+    }
+
+    .captcha-shield i {
+      font-size: 21px;
+      color: var(--navy-mid);
+    }
+
+    .captcha-shield span {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Opsi Ingat Saya & Lupa Kata Sandi */
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 24px;
+      font-size: 13px;
+      gap: 10px;
+    }
+
+    .remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #334155;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .remember-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--emerald-primary);
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: var(--emerald-primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: var(--navy-primary);
+      text-decoration: underline;
+    }
+
+    /* Tombol Submit Premium */
+    .btn-submit {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald-bright) 0%, var(--emerald-primary) 100%);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 8px 20px rgba(0, 135, 68, 0.26);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(0, 135, 68, 0.34);
+      filter: brightness(1.03);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.8;
+      cursor: not-allowed;
+    }
+
+    .btn-spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .btn-submit.is-loading .btn-spinner {
+      display: inline-block;
+    }
+
+    /* Footer Hak Cipta di Bawah Kartu */
+    .copyright-footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* =========================================
+       MODAL RESET KATA SANDI
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 20, 58, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(4, 20, 58, 0.28);
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+
+    .modal-body {
+      padding: 28px 28px 26px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+      color: var(--navy-primary);
+    }
+
+    .modal-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(0, 135, 68, 0.1);
+      color: var(--emerald-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .modal-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* =========================================
+       RESPONSIVE DESIGN
+       ========================================= */
+    @media (max-width: 980px) {
+      .split-layout {
+        flex-direction: column;
+      }
+
+      .left-panel {
+        padding: 32px 26px 36px;
+      }
+
+      .hero-copy {
+        margin-top: 22px;
+      }
+
+      .illustration-container {
+        display: none;
+      }
+
+      .feature-chips {
+        margin-top: 22px;
+      }
+
+      .right-panel {
+        padding: 34px 20px 40px;
+      }
+
+      .card-body {
+        padding: 32px 24px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Definisi Logo Presisi Perpusnas RI (Bintang 5 Sudut: 2 Kelopak Daun Hijau & 3 Sudut Biru) -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <linearGradient id="perpusBlueMain" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1966bd" />
+        <stop offset="55%" stop-color="#1255a1" />
+        <stop offset="100%" stop-color="#0b3b7a" />
+      </linearGradient>
+      <linearGradient id="perpusBlueDark" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1255a1" />
+        <stop offset="100%" stop-color="#082d61" />
+      </linearGradient>
+      <linearGradient id="perpusGreenTop" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1cb050" />
+        <stop offset="100%" stop-color="#169b45" />
+      </linearGradient>
+      <linearGradient id="perpusGreenRight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#13853c" />
+        <stop offset="100%" stop-color="#0d6e32" />
+      </linearGradient>
+
+      <symbol id="logo-perpusnas-ri" viewBox="0 0 120 116">
+        <!-- Kelopak Daun Atas (Hijau Terang) -->
+        <path d="M59.5 3 C68.5 19, 75.5 31, 73.5 43.5 C66.5 40.5, 57.5 41.5, 49.5 44.5 C51.5 29, 54.5 16, 59.5 3 Z" fill="url(#perpusGreenTop)" />
+        <!-- Kelopak Daun Kanan Atas (Hijau Tua) -->
+        <path d="M74.5 44 C86 38.5, 101 39.5, 115 44.5 C102.5 55.5, 90.5 63.5, 81.5 68 C78 58.5, 76.5 51, 74.5 44 Z" fill="url(#perpusGreenRight)" />
+        <!-- Sudut Kiri Atas Bintang (Biru) -->
+        <path d="M5 44.5 L44.5 44.5 C51.5 44.5, 56 49.5, 55.5 55.5 C55 59.5, 52 62.5, 48 64.5 L38.5 68 L5 44.5 Z" fill="url(#perpusBlueMain)" />
+        <!-- Sudut Kiri Bawah Bintang (Biru) -->
+        <path d="M38.5 68 L48 64.5 C51.5 63, 54.5 60.5, 56 58.5 L59.5 76.5 L25 110.5 L38.5 68 Z" fill="url(#perpusBlueMain)" />
+        <!-- Sudut Kanan Bawah Bintang (Biru Tua) -->
+        <path d="M56 58.5 C61.5 55.5, 69 57, 75 62 L81.5 68 L95 110.5 L59.5 76.5 L56 58.5 Z" fill="url(#perpusBlueDark)" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="split-layout">
+
+    <!-- PANEL KIRI: Visual & Branding -->
+    <section class="left-panel">
+      <!-- Floating Soft Glows -->
+      <div class="glow-orb glow-orb-1"></div>
+      <div class="glow-orb glow-orb-2"></div>
+
+      <!-- Watermark Garis Arsitektur Gedung Layanan Perpusnas RI -->
+      <svg class="bg-arch-watermark" viewBox="0 0 300 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="42" y="34" width="216" height="366" stroke="#FFFFFF" stroke-width="1.8"/>
+        <rect x="68" y="68" width="164" height="256" stroke="#FFFFFF" stroke-width="1.4"/>
+        <line x1="68" y1="108" x2="232" y2="108" stroke="#FFFFFF" stroke-width="1"/>
+        <line x1="68" y1="146" x2="232" y2="146" stroke="#FFFFFF" stroke-width="1"/>
+        <line x1="68" y1="184" x2="232" y2="184" stroke="#FFFFFF" stroke-width="1"/>
+        <line x1="68" y1="222" x2="232" y2="222" stroke="#FFFFFF" stroke-width="1"/>
+        <line x1="68" y1="260" x2="232" y2="260" stroke="#FFFFFF" stroke-width="1"/>
+        <path d="M150 10L154 20L165 21L156 28L159 38L150 32L141 38L144 28L135 21L146 20L150 10Z" stroke="#FFFFFF" stroke-width="1.4"/>
+      </svg>
+
+      <!-- Bagian Atas: Logo & Judul -->
+      <div class="left-top">
+        <div class="brand-row">
+          <div class="brand-logo-box">
+            <svg width="42" height="41" aria-label="Logo Perpustakaan Nasional RI">
+              <use href="#logo-perpusnas-ri"/>
+            </svg>
+          </div>
+          <div class="brand-text-group">
+            <span class="brand-inst">Perpustakaan Nasional<br>Republik Indonesia</span>
+            <span class="glass-badge">
+              <span class="glass-badge-dot"></span>
+              Portal Intranet
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <h1>CAKRAWALA</h1>
+          <p>Portal Intranet terpadu untuk layanan internal, kolaborasi kinerja, dan sistem informasi pegawai Perpustakaan Nasional Republik Indonesia.</p>
+        </div>
+      </div>
+
+      <!-- Bagian Tengah: Ilustrasi Vektor Modern Gedung Layanan Perpusnas RI -->
+      <div class="left-center illustration-container">
+        <svg width="390" height="230" viewBox="0 0 420 245" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Gedung Layanan Perpusnas RI">
+          <!-- Lingkaran Cahaya Halus di Belakang Gedung -->
+          <circle cx="210" cy="135" r="95" fill="url(#haloGrad)" opacity="0.22"/>
+          <defs>
+            <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="towerGlass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E40AF"/>
+              <stop offset="100%" stop-color="#061C4E"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Garis Dasar / Podium -->
+          <rect x="65" y="212" width="290" height="6" rx="3" fill="rgba(255,255,255,0.28)"/>
+
+          <!-- Sayap Kiri & Kanan Gedung -->
+          <rect x="115" y="156" width="52" height="56" rx="4" fill="#CBD5E1"/>
+          <rect x="123" y="166" width="36" height="36" rx="2" fill="#0F2C6B"/>
+          <rect x="253" y="156" width="52" height="56" rx="4" fill="#CBD5E1"/>
+          <rect x="261" y="166" width="36" height="36" rx="2" fill="#0F2C6B"/>
+
+          <!-- Menara Utama Ikonik Perpusnas RI -->
+          <path d="M162 42 L258 34 V212 H162 V42 Z" fill="#F8FAFC"/>
+          <path d="M258 34 L276 44 V212 H258 V34 Z" fill="#CBD5E1"/>
+
+          <!-- Bingkai Kaca Tengah Menara -->
+          <rect x="176" y="64" width="68" height="114" rx="3" fill="url(#towerGlass)"/>
+          <!-- Garis Lantai Kaca -->
+          <line x1="180" y1="84" x2="240" y2="84" stroke="rgba(147,197,253,0.45)" stroke-width="1.5"/>
+          <line x1="180" y1="102" x2="240" y2="102" stroke="rgba(147,197,253,0.45)" stroke-width="1.5"/>
+          <line x1="180" y1="120" x2="240" y2="120" stroke="rgba(147,197,253,0.45)" stroke-width="1.5"/>
+          <line x1="180" y1="138" x2="240" y2="138" stroke="rgba(147,197,253,0.45)" stroke-width="1.5"/>
+          <line x1="180" y1="156" x2="240" y2="156" stroke="rgba(147,197,253,0.45)" stroke-width="1.5"/>
+
+          <!-- Mahkota & Aksen Hijau di Puncak Menara -->
+          <rect x="196" y="47" width="28" height="5" rx="2.5" fill="#008744"/>
+          <circle cx="210" cy="24" r="6" fill="#4ADE80"/>
+
+          <!-- Kanopi & Pintu Utama -->
+          <rect x="148" y="178" width="124" height="34" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+          <rect x="184" y="188" width="52" height="24" rx="2" fill="#061C4E"/>
+          <line x1="210" y1="188" x2="210" y2="212" stroke="#60A5FA" stroke-width="1.5"/>
+
+          <!-- Kartu Digital Melayang (Kiri) -->
+          <g class="float-element">
+            <rect x="44" y="76" width="94" height="56" rx="10" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+            <circle cx="62" cy="94" r="7" fill="#4ADE80"/>
+            <rect x="76" y="89" width="48" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+            <rect x="76" y="99" width="34" height="4" rx="2" fill="#FFFFFF" opacity="0.6"/>
+            <rect x="55" y="114" width="72" height="6" rx="3" fill="#FFFFFF" opacity="0.25"/>
+            <rect x="55" y="114" width="46" height="6" rx="3" fill="#4ADE80"/>
+          </g>
+
+          <!-- Elemen Buku Digital Melayang (Kanan) -->
+          <g class="float-element-delay">
+            <rect x="288" y="64" width="90" height="58" rx="10" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+            <!-- Ikon Buku Terbuka -->
+            <path d="M312 84 C312 81, 322 80, 333 85 C344 80, 354 81, 354 84 V106 C354 103, 344 102, 333 107 C322 102, 312 103, 312 106 Z" fill="#FFFFFF" opacity="0.92"/>
+            <line x1="333" y1="85" x2="333" y2="107" stroke="#008744" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Bagian Bawah: 3 Chip Glassmorphism -->
+      <div class="left-bottom feature-chips">
+        <div class="feature-chip">
+          <i class="bi bi-grid-1x2-fill"></i>
+          <span>Akses Terintegrasi</span>
+        </div>
+        <div class="feature-chip">
+          <i class="bi bi-shield-lock-fill"></i>
+          <span>Koneksi Terenkripsi</span>
+        </div>
+        <div class="feature-chip">
+          <i class="bi bi-person-badge-fill"></i>
+          <span>Layanan Pegawai</span>
+        </div>
+      </div>
+
+      <!-- Gelombang Organik Berlapis -->
+      <svg class="left-waves" viewBox="0 0 600 210" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0,115 C160,185 360,40 600,120 L600,210 L0,210 Z" fill="#061c4e" fill-opacity="0.45"/>
+        <path d="M0,155 C200,95 390,195 600,130 L600,210 L0,210 Z" fill="#008744" fill-opacity="0.5"/>
+      </svg>
+    </section>
+
+    <!-- PANEL KANAN: Area Form Login -->
+    <section class="right-panel">
+      <div class="login-wrapper">
+        <div class="login-card">
+          <div class="card-top-accent"></div>
+
+          <div class="card-body">
+            <!-- Header Form -->
+            <div class="login-header">
+              <div class="login-logo-center">
+                <svg width="62" height="60" aria-label="Logo Perpusnas RI">
+                  <use href="#logo-perpusnas-ri"/>
+                </svg>
+              </div>
+              <h2>CAKRAWALA</h2>
+              <div class="login-portal-label" style="margin-top: 6px; margin-bottom: 0;">Portal Intranet</div>
+            </div>
+
+            <!-- Alert Notifikasi -->
+            <div id="alertBox" class="alert" role="alert">
+              <i id="alertIcon" class="bi"></i>
+              <span id="alertMessage"></span>
+            </div>
+
+            <!-- Form Login -->
+            <form id="loginForm" novalidate>
+              <!-- Username / NIP -->
+              <div class="form-group">
+                <label for="username">Username / NIP</label>
+                <div class="input-group">
+                  <i class="bi bi-person input-icon"></i>
+                  <input
+                    type="text"
+                    id="username"
+                    class="form-control"
+                    placeholder="Masukkan Username atau NIP"
+                    autocomplete="username"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- Kata Sandi -->
+              <div class="form-group">
+                <label for="password">Kata Sandi</label>
+                <div class="input-group">
+                  <i class="bi bi-lock input-icon"></i>
+                  <input
+                    type="password"
+                    id="password"
+                    class="form-control"
+                    placeholder="Masukkan kata sandi"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="btn-toggle-pw"
+                    id="togglePassword"
+                    title="Lihat/Sembunyikan Kata Sandi"
+                    aria-label="Lihat atau sembunyikan kata sandi"
+                  >
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- CAPTCHA Checkbox Interaktif -->
+              <div class="form-group" style="margin-bottom: 0;">
+                <div
+                  class="captcha-box"
+                  id="captchaBox"
+                  role="checkbox"
+                  aria-checked="false"
+                  tabindex="0"
+                >
+                  <div class="captcha-trigger" id="captchaTrigger">
+                    <div class="captcha-check-square" id="captchaSquare">
+                      <div class="captcha-spinner"></div>
+                      <i class="bi bi-check-lg captcha-checkmark"></i>
+                    </div>
+                    <span class="captcha-text" id="captchaText">Saya bukan robot</span>
+                  </div>
+                  <div class="captcha-shield" aria-hidden="true">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>reCAPTCHA</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ingat Saya & Lupa Kata Sandi -->
+              <div class="form-options">
+                <label class="remember-label">
+                  <input type="checkbox" id="rememberMe" />
+                  <span>Ingat Saya</span>
+                </label>
+                <a href="#" class="forgot-link" id="openForgotModal">Lupa Kata Sandi?</a>
+              </div>
+
+              <!-- Tombol Masuk -->
+              <button type="submit" class="btn-submit" id="btnSubmit">
+                <span class="btn-spinner"></span>
+                <span id="btnSubmitText">Masuk</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Footer Hak Cipta -->
+        <footer class="copyright-footer">
+          &copy; 2026 Perpustakaan Nasional Republik Indonesia
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Lupa Kata Sandi -->
+  <div class="modal-backdrop" id="forgotModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="card-top-accent"></div>
+      <div class="modal-body">
+        <button type="button" class="modal-close" id="closeForgotModal" aria-label="Tutup modal">
+          <i class="bi bi-x"></i>
+        </button>
+
+        <div class="modal-icon-badge">
+          <i class="bi bi-key-fill"></i>
+        </div>
+        <h3 id="modalTitle">Reset Kata Sandi</h3>
+        <p>Masukkan NIP atau alamat email dinas (<strong>@perpusnas.go.id</strong>) Anda untuk menerima tautan pemulihan kata sandi.</p>
+
+        <div id="resetAlert" class="alert" role="alert">
+          <i id="resetAlertIcon" class="bi"></i>
+          <span id="resetAlertMessage"></span>
+        </div>
+
+        <form id="forgotForm" novalidate>
+          <div class="form-group">
+            <label for="resetIdentity">Email Dinas atau NIP</label>
+            <div class="input-group">
+              <i class="bi bi-envelope input-icon"></i>
+              <input
+                type="text"
+                id="resetIdentity"
+                class="form-control"
+                placeholder="nama.pegawai@perpusnas.go.id"
+                required
+              />
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" id="btnResetSubmit">
+            <span class="btn-spinner"></span>
+            <span id="btnResetText">Kirim Tautan Pemulihan</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Interaksi CAPTCHA Checkbox ("Saya bukan robot")
+    let isCaptchaVerified = false;
+    let isCaptchaLoading = false;
+
+    const captchaBox = document.getElementById("captchaBox");
+    const captchaTrigger = document.getElementById("captchaTrigger");
+    const captchaSquare = document.getElementById("captchaSquare");
+    const captchaText = document.getElementById("captchaText");
+
+    function runCaptchaVerification() {
+      if (isCaptchaVerified || isCaptchaLoading) return;
+
+      isCaptchaLoading = true;
+      captchaSquare.classList.add("loading");
+      captchaText.textContent = "Memverifikasi...";
+
+      setTimeout(() => {
+        isCaptchaLoading = false;
+        isCaptchaVerified = true;
+        captchaSquare.classList.remove("loading");
+        captchaSquare.classList.add("checked");
+        captchaBox.classList.add("verified");
+        captchaBox.setAttribute("aria-checked", "true");
+        captchaText.textContent = "Saya bukan robot";
+      }, 650);
+    }
+
+    captchaTrigger.addEventListener("click", runCaptchaVerification);
+    captchaBox.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        runCaptchaVerification();
+      }
+    });
+
+    // 2. Toggle Show / Hide Kata Sandi
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+
+    togglePassword.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      togglePassword.innerHTML = isHidden
+        ? '<i class="bi bi-eye-slash"></i>'
+        : '<i class="bi bi-eye"></i>';
+    });
+
+    // 3. Helper Notifikasi Alert
+    function showAlert(boxEl, iconEl, msgEl, message, type) {
+      boxEl.className = `alert show alert-${type}`;
+      iconEl.className = type === "success"
+        ? "bi bi-check-circle-fill"
+        : "bi bi-exclamation-triangle-fill";
+      msgEl.textContent = message;
+    }
+
+    // 4. Validasi & Animasi Loading Form Login
+    const loginForm = document.getElementById("loginForm");
+    const alertBox = document.getElementById("alertBox");
+    const alertIcon = document.getElementById("alertIcon");
+    const alertMessage = document.getElementById("alertMessage");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const btnSubmitText = document.getElementById("btnSubmitText");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = passwordInput.value.trim();
+
+      if (!username || !password) {
+        showAlert(alertBox, alertIcon, alertMessage, "Username / NIP dan Kata Sandi wajib diisi.", "error");
+        return;
+      }
+
+      if (!isCaptchaVerified) {
+        showAlert(alertBox, alertIcon, alertMessage, "Silakan centang verifikasi 'Saya bukan robot' terlebih dahulu.", "error");
+        return;
+      }
+
+      // Animasi loading singkat saat submit
+      btnSubmit.disabled = true;
+      btnSubmit.classList.add("is-loading");
+      btnSubmitText.textContent = "Memproses...";
+      alertBox.classList.remove("show");
+
+      setTimeout(() => {
+        btnSubmit.disabled = false;
+        btnSubmit.classList.remove("is-loading");
+        btnSubmitText.textContent = "Masuk";
+        showAlert(
+          alertBox,
+          alertIcon,
+          alertMessage,
+          `Autentikasi berhasil! Selamat datang di CAKRAWALA - Portal Intranet Perpusnas RI, ${username}.`,
+          "success"
+        );
+      }, 800);
+    });
+
+    // 5. Modal Lupa Kata Sandi
+    const forgotModal = document.getElementById("forgotModal");
+    const openForgotModal = document.getElementById("openForgotModal");
+    const closeForgotModal = document.getElementById("closeForgotModal");
+    const forgotForm = document.getElementById("forgotForm");
+    const resetAlert = document.getElementById("resetAlert");
+    const resetAlertIcon = document.getElementById("resetAlertIcon");
+    const resetAlertMessage = document.getElementById("resetAlertMessage");
+    const btnResetSubmit = document.getElementById("btnResetSubmit");
+    const btnResetText = document.getElementById("btnResetText");
+
+    openForgotModal.addEventListener("click", (e) => {
+      e.preventDefault();
+      resetAlert.classList.remove("show");
+      forgotModal.classList.add("active");
+      forgotModal.setAttribute("aria-hidden", "false");
+    });
+
+    function closeModal() {
+      forgotModal.classList.remove("active");
+      forgotModal.setAttribute("aria-hidden", "true");
+    }
+
+    closeForgotModal.addEventListener("click", closeModal);
+    forgotModal.addEventListener("click", (e) => {
+      if (e.target === forgotModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && forgotModal.classList.contains("active")) {
+        closeModal();
+      }
+    });
+
+    forgotForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const identity = document.getElementById("resetIdentity").value.trim();
+
+      if (!identity) {
+        showAlert(resetAlert, resetAlertIcon, resetAlertMessage, "Harap masukkan email dinas atau NIP Anda.", "error");
+        return;
+      }
+
+      btnResetSubmit.disabled = true;
+      btnResetSubmit.classList.add("is-loading");
+      btnResetText.textContent = "Mengirim...";
+
+      setTimeout(() => {
+        btnResetSubmit.disabled = false;
+        btnResetSubmit.classList.remove("is-loading");
+        btnResetText.textContent = "Kirim Tautan Pemulihan";
+        showAlert(
+          resetAlert,
+          resetAlertIcon,
+          resetAlertMessage,
+          `Tautan pemulihan kata sandi telah dikirim ke ${identity}.`,
+          "success"
+        );
+        document.getElementById("resetIdentity").value = "";
+      }, 700);
+    });
+  </script>
+</body>
+</html>
